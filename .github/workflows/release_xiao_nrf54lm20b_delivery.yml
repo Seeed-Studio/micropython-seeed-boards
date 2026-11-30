@@ -10,7 +10,13 @@ on:
 jobs:
   release:
     if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
+    # ubuntu-latest rolled over to Ubuntu 26.04 (resolute) in Nov 2026:
+    # its apt cmake is 4.2.3, which NCS v3.3.0 / Zephyr 4.1 cmake code
+    # does not parse under (first hit: FindZephyr-sdk.cmake STREQUAL
+    # against an undefined variable), and setup-python has no 3.12.3 in
+    # the 26.04 tool manifest. Stay on 24.04 until the toolchain is
+    # upgraded.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Clean disk space
