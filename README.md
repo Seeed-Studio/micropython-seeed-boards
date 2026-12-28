@@ -357,8 +357,8 @@ are follow-up work.
       ```
 2. **Configure Thonny Interpreter**:
     - Go to Run-->Configure Interpreter, select "MicroPython (generic)" and port, then clicking OK, select the port in the lower right corner, usually showing as MicroPython(generic) · Virtual COM-Port @COMX.
-    - On boards that ship with the frozen `boards.xiao` helper package, such as XIAO nRF54LM20A, you can use the helper APIs directly without uploading the `example/boards` directory first.
-    - On older firmware builds that do not freeze `boards.xiao`, copy the `example/boards` folder to the device file system before running board helper examples.
+    - On boards that ship with the frozen `boards.xiao` helper package, such as XIAO nRF54LM20A, you can use the helper APIs directly without uploading the `boards/micropython/boards` directory first.
+    - On older firmware builds that do not freeze `boards.xiao`, copy the `boards/micropython/boards` folder to the device file system before running board helper examples.
     - You can then open the example program in `example/common` or the matching board directory through Thonny and press `F5` to run it:
       ```python
       import time

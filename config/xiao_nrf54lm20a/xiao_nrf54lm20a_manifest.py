@@ -5,4 +5,4 @@
 # _boot.py mounts (and formats on first boot) the /flash filesystem; without
 # it the upstream main.c performs no filesystem setup at all.
 freeze("$(PORT_DIR)/modules", "_boot.py")
-freeze("../../example", ("boards/xiao.py", "boards/xiao_nrf54lm20a.py"))
+freeze("../../boards/micropython", ("boards/xiao.py", "boards/xiao_nrf54lm20a.py"))
