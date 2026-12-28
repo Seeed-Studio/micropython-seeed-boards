@@ -2,3 +2,10 @@ build/
 dist/
 __pycache__/
 *.py[cod]
+
+# Local editor and Python environments
+.vscode/
+.idea/
+.venv/
+.venv-*/
+venv/

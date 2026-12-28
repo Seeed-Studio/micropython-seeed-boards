@@ -88,9 +88,9 @@ jobs:
             --sysbuild \
             -- \
             -DBOARD_ROOT=$PROJECT_DIR/ \
-            -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/xiao_nrf54l15_nrf54l15_cpuapp.overlay \
-            -DPM_STATIC_YML_FILE=$PROJECT_DIR/boards/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml \
-            -DEXTRA_CONF_FILE=$PROJECT_DIR/boards/xiao_nrf54l15_nrf54l15_cpuapp.conf 
+            -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay \
+            -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml \
+            -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0

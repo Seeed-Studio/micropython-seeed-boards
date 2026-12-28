@@ -227,8 +227,8 @@ fi
     --board xiao_stm32c5 \
     -- \
     -DBOARD_ROOT="$BOARD_ROOT" \
-    -DEXTRA_CONF_FILE="$ROOT/boards/xiao_stm32c5.conf" \
-    -DEXTRA_DTC_OVERLAY_FILE="$ROOT/boards/xiao_stm32c5.overlay" \
+    -DEXTRA_CONF_FILE="$ROOT/config/xiao_stm32c5/xiao_stm32c5.conf" \
+    -DEXTRA_DTC_OVERLAY_FILE="$ROOT/config/xiao_stm32c5/xiao_stm32c5.overlay" \
     -DUSER_C_MODULES="$ROOT/src/cmodules/modadc;$ROOT/src/cmodules/modrtc;$ROOT/src/cmodules/modcan"
 
 BIN="$BUILD_DIR/zephyr/zephyr.bin"

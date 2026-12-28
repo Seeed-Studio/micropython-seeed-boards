@@ -109,12 +109,12 @@ To build the MicroPython firmware for the Zephyr boards or ESP32 boards, run the
     - For XIAO nRF54L15:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/boards/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/boards/xiao_nrf54l15_nrf54l15_cpuapp.conf
+      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
       ```
     - For XIAO nRF54LM20A:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/boards/pm_static_xiao_nrf54lm20a_nrf54lm20a_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/boards/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
+      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
       ```
     - For XIAO nRF52840:
       ```bash
@@ -125,7 +125,7 @@ To build the MicroPython firmware for the Zephyr boards or ESP32 boards, run the
       cd micropython-seeed-boards && export ZEPHYR_SDK_INSTALL_DIR="~/zephyr-sdk/zephyr-sdk-0.17.0"
       export PATH="$ZEPHYR_SDK_INSTALL_DIR:$PATH"
       export PROJECT_DIR=$(pwd)
-      west build lib/micropython/ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/boards/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
+      west build lib/micropython/ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
       ```
     - If you encounter issues with undefined Kconfig symbols, first confirm that your NCS or Zephyr version matches the board family you are building.
     - On Windows, if the build fails because of very long command lines during qstr generation, move the repository to a shorter path such as `C:\src\micropython-seeed-boards`.
@@ -256,8 +256,8 @@ west build "$PROJECT_DIR/lib/micropython/ports/zephyr" \
   --no-sysbuild \
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- \
   -DBOARD_ROOT="$PROJECT_DIR" \
-  -DEXTRA_DTC_OVERLAY_FILE="$PROJECT_DIR/boards/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" \
-  -DEXTRA_CONF_FILE="$PROJECT_DIR/boards/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" \
+  -DEXTRA_DTC_OVERLAY_FILE="$PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" \
+  -DEXTRA_CONF_FILE="$PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" \
   -DCONFIG_MCUBOOT_SIGNATURE_KEY_FILE:STRING=\"${MCUBOOT_SIGNING_KEY}\"
 ```
 
@@ -286,8 +286,8 @@ west build "$env:PROJECT_DIR\lib\micropython\ports\zephyr" `
   --no-sysbuild `
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- `
   "-DBOARD_ROOT=$env:PROJECT_DIR" `
-  "-DEXTRA_DTC_OVERLAY_FILE=$env:PROJECT_DIR/boards/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" `
-  "-DEXTRA_CONF_FILE=$env:PROJECT_DIR/boards/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" `
+  "-DEXTRA_DTC_OVERLAY_FILE=$env:PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" `
+  "-DEXTRA_CONF_FILE=$env:PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" `
   ('-DCONFIG_MCUBOOT_SIGNATURE_KEY_FILE:STRING="{0}"' -f $env:MCUBOOT_SIGNING_KEY)
 ```
 
