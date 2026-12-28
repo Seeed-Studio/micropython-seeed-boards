@@ -108,7 +108,7 @@ jobs:
           cp tools/xiao_nrf54lm20a_v2_flash/xiao_nrf54lm20a_v2_flash.ps1 "$PACKAGE/flash/"
           cp release/xiao_nrf54lm20a_v2_delivery/flash/xiao_nrf54lm20a_v2_flash.sh "$PACKAGE/flash/"
           cp release/xiao_nrf54lm20a_v2_delivery/test/README.md "$PACKAGE/test/README.md"
-          cp example/xiao_nrf54lm20a_v2_full_test.py "$PACKAGE/test/"
+          cp example/xiao_nrf54lm20a_v2/xiao_nrf54lm20a_v2_full_test.py "$PACKAGE/test/"
 
       - name: Bundle portable nrfutil for Windows
         run: |

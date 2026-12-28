@@ -10,7 +10,7 @@
 # Run from the REPL exposed by the board's onboard debug bridge
 # (CMSIS-DAP + CDC UART):
 #
-#     mpremote connect COM<x> run example\xiao_mg24_smoke_test.py
+#     mpremote connect COM<x> run example\xiao_mg24\xiao_mg24_smoke_test.py
 #
 # Use mpremote specifically (raw-paste flow control; a naive raw-REPL dump
 # overflows the bridge's CDC buffer). The MG24's own USB peripheral is not

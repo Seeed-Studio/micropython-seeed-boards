@@ -4,7 +4,7 @@
 # Run from the REPL exposed by the board's onboard debug bridge
 # (CMSIS-DAP + CDC UART):
 #
-#     mpremote connect COM<x> run example\xiao_nrf54l15_smoke_test.py
+#     mpremote connect COM<x> run example\xiao_nrf54l15\xiao_nrf54l15_smoke_test.py
 #
 # Notes:
 # - The nRF54L15's own USB peripheral is not wired to the USB-C connector
