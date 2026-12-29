@@ -2,11 +2,10 @@ name: Build MicroPython Firmware for Seeed Xiao nRF54L15
 
 on:
   workflow_call:
-    inputs:
-      trigger:
-        required: true
-        type: string
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -27,7 +26,7 @@ jobs:
           sudo rm -rf /opt/hostedtoolcache || true
           docker system prune -f || true
           npm cache clean --force || true
-          
+
       # Checkout the repository
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -92,7 +91,6 @@ jobs:
             -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml \
             -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
       # Upload Xiao nRF54L15 firmware artifacts
@@ -103,14 +101,4 @@ jobs:
           path: |
             build_nrf54l15/zephyr/zephyr/zephyr.elf
             build_nrf54l15/zephyr/zephyr/zephyr.hex
-
-      # Upload Xiao nRF54L15 artifacts to Release (only on release event)
-      - name: Upload Xiao nRF54L15 artifacts to Release
-        if: github.event_name == 'release'
-        run: |
-          mv build_nrf54l15/zephyr/zephyr/zephyr.hex build_nrf54l15/zephyr/zephyr/xiao_nrf54l15.hex
-          gh release upload ${{ github.event.release.tag_name }} \
-            build_nrf54l15/zephyr/zephyr/xiao_nrf54l15.hex \
-            --clobber
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if-no-files-found: error

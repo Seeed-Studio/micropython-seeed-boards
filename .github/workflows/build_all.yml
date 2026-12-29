@@ -9,62 +9,48 @@ on:
   pull_request:
     branches: [ master ]
     types: [opened, synchronize, reopened]
-  release:
-    types: [ created ]
+
+permissions:
+  contents: read
 
 jobs:
+  test_packaging:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s release/common -v
+
   build_nrf54l15:
     name: Build Xiao nRF54L15 Firmware
     uses: ./.github/workflows/build_micropython_xiao_nrf54l15.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_nrf54lm20a:
     name: Build Xiao nRF54LM20A Firmware
     uses: ./.github/workflows/build_micropython_xiao_nrf54lm20a.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_nrf54lm20a_v2:
     name: Build Xiao nRF54LM20A V2 Firmware
     uses: ./.github/workflows/build_micropython_xiao_nrf54lm20a_v2.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_nrf54lm20b:
     name: Build Xiao nRF54LM20B Firmware
     uses: ./.github/workflows/build_micropython_xiao_nrf54lm20b.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_nrf52840:
     name: Build Xiao nRF52840 Firmware
     uses: ./.github/workflows/build_micropython_xiao_nrf52840.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_mg24:
     name: Build Xiao MG24 Firmware
     uses: ./.github/workflows/build_micropython_xiao_mg24.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_stm32c5:
     name: Build Xiao STM32C5 Firmware
     uses: ./.github/workflows/build_micropython_xiao_stm32c5.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit
 
   build_ra4m1:
     name: Build Xiao RA4M1 Firmware
     uses: ./.github/workflows/build_micropython_xiao_ra4m1.yml
-    with:
-      trigger: ${{ github.event_name }}
-    secrets: inherit

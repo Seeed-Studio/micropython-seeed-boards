@@ -2,11 +2,10 @@ name: Build MicroPython Firmware for Seeed Xiao MG24
 
 on:
   workflow_call:
-    inputs:
-      trigger:
-        required: true
-        type: string
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -91,7 +90,6 @@ jobs:
           export PROJECT_DIR=$(pwd)
           west build lib/micropython/ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
       # Upload Xiao MG24 firmware artifacts
@@ -102,14 +100,4 @@ jobs:
           path: |
             build/zephyr/zephyr.elf
             build/zephyr/zephyr.hex
-
-      # Upload Xiao MG24 artifacts to Release (only on release event)
-      - name: Upload Xiao MG24 artifacts to Release
-        if: github.event_name == 'release'
-        run: |
-          mv build/zephyr/zephyr.hex build/zephyr/xiao_mg24.hex
-          gh release upload ${{ github.event.release.tag_name }} \
-            build/zephyr/xiao_mg24.hex \
-            --clobber
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if-no-files-found: error

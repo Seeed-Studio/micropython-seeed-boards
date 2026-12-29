@@ -5,8 +5,11 @@
 | 路径 | 说明 |
 |---|---|
 | `firmware/micropython-xiao-stm32c5.uf2` | 固件镜像(刷这个) |
-| `firmware/SHA256SUMS.txt` | 固件与全部脚本的完整性校验 |
+| `SHA256SUMS` | 发布包内文件的完整性校验 |
+| `firmware/SHA256SUMS.txt` | 固件与测试脚本的校验信息，兼容旧版工具 |
 | `tests/*.py` | 上板测试脚本(复制到板子文件系统后 import 运行) |
+
+也可使用 Python 3 运行 `flash/xiao_stm32c5_flash.py` 来复制 UF2 文件。
 
 ## 刷固件
 
@@ -38,10 +41,7 @@ REPL 走板载 USB 口的 CDC-ACM 虚拟串口,和刷固件是同一条线:
 然后在 REPL 里:
 
 ```python
-import xiao_stm32c5_full_test as t; t.main()   # 全项测试(含 CAN)
-import xiao_stm32c5_base_test  as t; t.main()  # 外设测试(不含 CAN)
-import xiao_stm32c5_can_test   as t; t.main()  # 9 项 FDCAN 回环测试
-import xiao_stm32c5_spi_test   as t; t.main()  # SPI 回环(见下文接线)
+import xiao_stm32c5_full_test as t; t.main()   # 全项测试(含 CAN 和 SPI)
 ```
 
 `can_interconnect.py` 需要第二块板或 CAN 分析仪。板级助手 API
@@ -63,7 +63,7 @@ spi.write_readinto(b"\x9f\x00\x00\x00", rx)   # 例:读 flash JEDEC-ID
 `machine.SPI("spi3")` 也可直接使用。引脚由板级设备树固定,不支持
 运行时改 SPI 引脚;片选(CS)用任意空闲 GPIO 驱动(如 `XiaoPin(1)`)。
 
-`xiao_stm32c5_spi_test.py` 需要**杜邦线短接 D10 (MOSI) ↔ D9 (MISO)**,
+`xiao_stm32c5_full_test.py` 需要**杜邦线短接 D10 (MOSI) ↔ D9 (MISO)**,
 在两种波特率下验证全部测试图案。
 
 ## 引脚表

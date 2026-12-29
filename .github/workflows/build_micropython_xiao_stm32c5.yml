@@ -2,11 +2,10 @@ name: Build MicroPython Firmware for Seeed XIAO STM32C5
 
 on:
   workflow_call:
-    inputs:
-      trigger:
-        required: true
-        type: string
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -17,8 +16,6 @@ jobs:
     # the 26.04 tool manifest. Stay on 24.04 until the toolchain is
     # upgraded.
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout repository
@@ -92,23 +89,13 @@ jobs:
         run: |
           tools/xiao_stm32c5/build.sh
 
-      - name: Assemble release package
-        run: |
-          tools/xiao_stm32c5/package.sh "${GITHUB_SHA::12}"
-
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: xiao-stm32c5-micropython
+          name: xiao-stm32c5-firmware
           path: |
             build/xiao_stm32c5/zephyr/zephyr.elf
             build/xiao_stm32c5/zephyr/zephyr.bin
             build/xiao_stm32c5/zephyr/zephyr.hex
             build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2
-            dist/*.tar.gz
-
-      - name: Upload package to GitHub Release
-        if: github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.tar.gz --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
+          if-no-files-found: error

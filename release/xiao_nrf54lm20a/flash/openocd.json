@@ -1,0 +1,17 @@
+{
+  "windows": {
+    "version": "3.1200.0",
+    "url": "https://files.seeedstudio.com/arduino/platformio/forsilicon-openocd-win.zip",
+    "sha256": "b85369107e8260886cf46045301523f63000206d548b86dd93576a6413ec44bf"
+  },
+  "linux": {
+    "version": "3.1200.0",
+    "url": "https://files.seeedstudio.com/arduino/platformio/forsilicon-openocd-linux.tar.gz",
+    "sha256": "e968f3f765ac9a0ad72662f28d614f46adf0f3c76e2ef28c23b33e7c668419a3"
+  },
+  "mac": {
+    "version": "3.1200.0",
+    "url": "https://files.seeedstudio.com/arduino/platformio/forsilicon-openocd-apple.tar.gz",
+    "sha256": "3f6d0143e35f2a25bb60d635da05f32ee2cdc32d6774979a5553917b1476be27"
+  }
+}

@@ -9,3 +9,13 @@ __pycache__/
 .venv/
 .venv-*/
 venv/
+
+# Firmware and delivery outputs
+/release/**/*.hex
+/release/**/*.bin
+/release/**/*.elf
+/release/**/*.uf2
+/release/**/*.pack
+/release/**/*.exe
+/release/**/*.zip
+/release/**/*.tar.gz

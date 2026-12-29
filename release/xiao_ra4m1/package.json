@@ -1,0 +1,17 @@
+{
+  "firmware": {
+    "firmware.hex": "xiao_ra4m1.hex"
+  },
+  "dependencies": [
+    {
+      "version": "6.1.0",
+      "url": "https://www2.renesas.eu/Keil_MDK_Packs/Renesas.RA_DFP.6.1.0.pack",
+      "sha256": "47962bd43ead9dbba3b7363ef300dac5f196ece6a81785aa557cdb1d85121b4b"
+    }
+  ],
+  "flash": [
+    "xiao_ra4m1_flash.bat",
+    "xiao_ra4m1_flash.py",
+    "xiao_ra4m1_flash.sh"
+  ]
+}

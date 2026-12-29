@@ -1,0 +1,17 @@
+{
+  "firmware": {
+    "zephyr.elf": "zephyr.elf",
+    "zephyr.signed.bin": "zephyr.signed.bin",
+    "zephyr.signed.hex": "zephyr.signed.hex"
+  },
+  "tests": [
+    "xiao_nrf54lm20a_v2_full_test.py"
+  ],
+  "nrfutil": true,
+  "flash": [
+    "flash_usb_dfu.cmd",
+    "xiao_nrf54lm20a_v2_flash.py",
+    "xiao_nrf54lm20a_v2_flash.ps1",
+    "xiao_nrf54lm20a_v2_flash.sh"
+  ]
+}

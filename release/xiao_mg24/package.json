@@ -1,0 +1,17 @@
+{
+  "firmware": {
+    "zephyr.hex": "xiao_mg24.hex"
+  },
+  "dependencies": [
+    {
+      "version": "2025.6.0",
+      "url": "https://www.silabs.com/documents/public/cmsis-packs/SiliconLabs.GeckoPlatform_EFR32MG24_DFP.2025.6.0.pack",
+      "sha256": "c284725ab735dc1877670069c9f91acb37085316f84c2866c6e7536b906a7dc1"
+    }
+  ],
+  "flash": [
+    "xiao_mg24_flash.bat",
+    "xiao_mg24_flash.py",
+    "xiao_mg24_flash.sh"
+  ]
+}

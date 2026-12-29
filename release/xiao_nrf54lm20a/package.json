@@ -1,0 +1,19 @@
+{
+  "firmware": {
+    "zephyr.hex": "xiao_nrf54lm20a.hex"
+  },
+  "tests": [
+    "test_imu.py"
+  ],
+  "tool_groups": [
+    "openocd"
+  ],
+  "flash": [
+    "flash.bat",
+    "openocd.cfg",
+    "openocd.json",
+    "xiao_nrf54lm20a_flash.bat",
+    "xiao_nrf54lm20a_flash.py",
+    "xiao_nrf54lm20a_flash.sh"
+  ]
+}

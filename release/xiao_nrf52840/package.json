@@ -1,0 +1,5 @@
+{
+  "firmware": {
+    "zephyr.uf2": "xiao_nrf52840.uf2"
+  }
+}

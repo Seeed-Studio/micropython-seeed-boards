@@ -1,0 +1,10 @@
+{
+  "firmware": {
+    "zephyr.hex": "xiao_nrf54l15.hex"
+  },
+  "flash": [
+    "xiao_nrf54l15_flash.bat",
+    "xiao_nrf54l15_flash.py",
+    "xiao_nrf54l15_flash.sh"
+  ]
+}

@@ -146,73 +146,24 @@ To build the MicroPython firmware for the Zephyr boards or ESP32 boards, run the
 
 ## Flashing the Firmware
 
-The compiled firmware is available at https://github.com/Seeed-Studio/micropython-seeed-boards/releases. To flash the compiled firmware to the Zeyphr boards and ESP32 boards, run the following command from the root of your project directory:
+Download the archive for your board and hardware revision from
+[GitHub Releases](https://github.com/Seeed-Studio/micropython-seeed-boards/releases).
+Extract the entire archive and follow its README. Keep the folders together so
+the launchers can find the firmware and any bundled tools. For older releases
+with only a firmware file, see the board instructions under
+[`release/`](release/). The nRF54LM20A V1 (SWD) and V2 (USB DFU) packages
+are not interchangeable.
 
-1. **Flashing for Zephyr Boards**:
-    - `nRF54` boards in this repository provide dedicated flash helpers under `tools/`.
-    - Copy the compiled firmware into the corresponding flash tool folder before running the helper script:
-      ```bash
-      # e.g. for XIAO nRF54L15
-      cd micropython-seeed-boards/tools/xiao_nrf54l15_flash
-      # e.g. for Windows
-      ./xiao_nrf54l15_flash.bat
-      # e.g. for Linux and Mac
-      chmod +x xiao_nrf54l15_flash.sh && ./xiao_nrf54l15_flash.sh
-      
-      # e.g. for XIAO MG24
-      cd micropython-seeed-boards/tools/xiao_mg24_flash
-      # e.g. for Windows
-      python -m venv venv
-      Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-      .\venv\Scripts\Activate.ps1
-      ./xiao_mg24_flash.bat
-      # e.g. for Linux and Mac
-      chmod +x xiao_mg24_flash.sh && ./xiao_mg24_flash.sh
-      ```
-    - For XIAO nRF54LM20A:
-      ```bash
-      cd micropython-seeed-boards/tools/xiao_nrf54lm20a_flash
+### Flashing ESP32 boards
 
-      # Windows
-      ./flash.bat
+Use esptool with starting address `0x2000` for the ESP32C5 firmware.
 
-      # Linux / macOS
-      chmod +x ./xiao_nrf54lm20a_flash.sh
-      ./xiao_nrf54lm20a_flash.sh
-      ```
-    - The XIAO nRF54LM20A flash helper uses **OpenOCD by default** to match the validated flashing flow used by Seeed's Nordic board support.
-    - If `openocd` is already available in your system `PATH`, the script uses it first. If the detected version is not the validated version family, the script prints a warning and you can rerun with:
-      ```bash
-      python xiao_nrf54lm20a_flash.py --install-openocd
-      ```
-    - If `openocd` is not installed, the script automatically downloads and installs the validated OpenOCD package into a per-user default directory:
-      - Windows: `%LOCALAPPDATA%\Seeed\OpenOCD`
-      - macOS: `~/Library/Application Support/Seeed/OpenOCD`
-      - Linux: `~/.local/share/seeed/openocd`
-    - If multiple CMSIS-DAP probes are connected, list them first and then flash with the selected probe ID:
-      ```bash
-      python -m pyocd list --probes
-      python xiao_nrf54lm20a_flash.py --probe <probe_id>
-      ```
-2. **Flashing for ESP32 Boards**:
-    - The esptool tool is recommended for flashing. It should be noted that when flashing the MicroPython firmware, **the starting address must be specified as 0x2000.**
-    - Example for ESP32 boards:
-      ```bash
-      # e.g. for Linux
-      esptool.py --chip esp32 --port /dev/cu.usbmodem11301 --baud 460800 write_flash -z 0x2000 firmware.bin
-      # e.g. for Windows
-      esptool --chip esp32 --port COM7 --baud 460800 write_flash -z 0x2000 .\firmware.bin
-      ```
-3. **Flashing for Renesas RA Boards**:
-    - You first need to put the compiled firmware into the flash tool folder of XIAO RA4M1, and then run the following command, the prerequisite is that you must use XIAO Debugger to connect to the XIAO RA4M1 board:
-      ```bash
-      cd micropython-seeed-boards/tools/xiao_ra4m1_flash
-      # e.g. for Windows
-      ./xiao_ra4m1_flash.bat
-      # e.g. for Linux and Mac
-      chmod +x xiao_ra4m1_flash.sh && ./xiao_ra4m1_flash.sh
-      ```
-
+```bash
+# e.g. for Linux
+esptool.py --chip esp32 --port /dev/cu.usbmodem11301 --baud 460800 write_flash -z 0x2000 firmware.bin
+# e.g. for Windows
+esptool --chip esp32 --port COM7 --baud 460800 write_flash -z 0x2000 .\firmware.bin
+```
 ### XIAO nRF54LM20B (SWD baseline)
 
 The XIAO nRF54LM20B uses a pre-provisioned USB DFU boot chain.  The
@@ -343,9 +294,7 @@ sensor when the charger device is available. It reports `SKIP` if the sensor
 driver is unavailable; ADC7 must not be treated as VBAT without a board-level
 mapping.
 
-Formal firmware archives are intentionally not produced in this bring-up
-phase. USB DFU, signed application packages, rollback and release packaging
-are follow-up work.
+For the signed USB DFU package, follow the [LM20B delivery instructions](release/xiao_nrf54lm20b/README.md).
 
 ## Running MicroPython by Thonny IDE
 
@@ -516,18 +465,34 @@ The interactive test accepts `help`, `status`, `all`, `uart`, `adc`, `pwm`,
 - D8-D10 are GPIO-capable in this mapping; no hardware SPI capability is
   promised for those pins.
 
-### Release package
+### STM32C5 release qualification
 
-After a successful build, create the self-contained package with:
+Before publishing a formal STM32C5 release, complete the real-board TinyUF2,
+upgrade/rollback, wrong-UF2 recovery, and ten-cycle acceptance records in
+[the release notes](release/xiao_stm32c5/RELEASE_NOTES.md).
+
+## Packaging and publishing board firmware
+
+To package a local build with Python 3.12, pass the board identifier, version,
+and directory containing the files listed in the board's `package.json`.
+Boards with custom steps can add `release/<board>/stage.py`. It receives the
+staged package directory and version before the common checksum and ZIP steps.
+For example, after the STM32C5 build, run
 
 ```bash
-tools/xiao_stm32c5/package.sh 0.1.0
+python3 release/common/package.py xiao_stm32c5 v1.0.0 build/xiao_stm32c5/zephyr
 ```
 
-The output is placed under `dist/` and contains `firmware/`, `tests/`, a
-standalone README, release notes, `LICENSE`, and `SHA256SUMS.txt`. A package
-is not a formal release until the real-board TinyUF2, upgrade/rollback,
-wrong-UF2 recovery, and ten-cycle acceptance records have been completed.
+The ZIP and verified dependency cache are under `dist/`. The first build of
+a board with external tools requires curl and network access. Keep the archive intact
+and check `SHA256SUMS` from the extracted directory.
+
+In Actions, run **Release board firmware** with one board and a version such
+as `v1.2.3`. Leave **publish** unchecked to get a package for testing.
+Signing for LM20A V2 and LM20B requires `master` even for a package-only run.
+After qualification, run from `master` with **publish** checked to create
+the board release. A conflicting tag or an existing release stops publication.
+Normal validation builds never publish firmware.
 
 ## Features
 

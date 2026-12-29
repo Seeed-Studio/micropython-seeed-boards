@@ -1,0 +1,16 @@
+{
+  "firmware": {
+    "micropython-xiao-stm32c5.uf2": "micropython-xiao-stm32c5.uf2"
+  },
+  "tests": [
+    "xiao_stm32c5_full_test.py",
+    "can_interconnect.py"
+  ],
+  "test_dir": "tests",
+  "flash": [
+    "flash.sh",
+    "xiao_stm32c5_flash.bat",
+    "xiao_stm32c5_flash.py",
+    "xiao_stm32c5_flash.sh"
+  ]
+}

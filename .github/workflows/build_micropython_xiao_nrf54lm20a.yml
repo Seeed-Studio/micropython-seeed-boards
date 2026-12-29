@@ -2,11 +2,10 @@ name: Build MicroPython Firmware for Seeed Xiao nRF54LM20A
 
 on:
   workflow_call:
-    inputs:
-      trigger:
-        required: true
-        type: string
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -103,14 +102,4 @@ jobs:
           path: |
             build_nrf54lm20a/zephyr/zephyr.elf
             build_nrf54lm20a/zephyr/zephyr.hex
-
-      # Upload Xiao nRF54LM20A artifacts to Release (only on release event)
-      - name: Upload Xiao nRF54LM20A artifacts to Release
-        if: github.event_name == 'release'
-        run: |
-          mv build_nrf54lm20a/zephyr/zephyr.hex build_nrf54lm20a/zephyr/xiao_nrf54lm20a.hex
-          gh release upload ${{ github.event.release.tag_name }} \
-            build_nrf54lm20a/zephyr/xiao_nrf54lm20a.hex \
-            --clobber
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          if-no-files-found: error

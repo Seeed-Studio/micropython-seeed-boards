@@ -2,11 +2,10 @@ name: Build MicroPython Firmware for Seeed XIAO nRF54LM20A V2
 
 on:
   workflow_call:
-    inputs:
-      trigger:
-        required: true
-        type: string
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
