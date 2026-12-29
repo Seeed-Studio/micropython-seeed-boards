@@ -2,7 +2,7 @@
 
 ## Build evidence
 
-- MicroPython port: Zephyr (pinned upstream base + storage/time-RTC patches)
+- MicroPython port: Seeed Zephyr port with storage recovery and time/RTC support
 - Zephyr framework: 4.4.0
 - UF2 application address: `0x08008000`
 - UF2 family ID: `0x00C5C5C5`

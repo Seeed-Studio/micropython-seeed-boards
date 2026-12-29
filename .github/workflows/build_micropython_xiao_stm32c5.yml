@@ -87,7 +87,11 @@ jobs:
           ZEPHYR_TOOLCHAIN_VARIANT: gnuarmemb
           GNUARMEMB_TOOLCHAIN_PATH: /usr
         run: |
+          python -m unittest discover -s tests -v
           tools/xiao_stm32c5/build.sh
+
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build/xiao_stm32c5
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -95,6 +99,7 @@ jobs:
           name: xiao-stm32c5-firmware
           path: |
             build/xiao_stm32c5/zephyr/zephyr.elf
+            build/xiao_stm32c5/zephyr/build-info.json
             build/xiao_stm32c5/zephyr/zephyr.bin
             build/xiao_stm32c5/zephyr/zephyr.hex
             build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2

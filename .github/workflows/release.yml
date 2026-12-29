@@ -134,9 +134,6 @@ jobs:
           tar -xf zephyr-sdk-0.17.0_linux-x86_64.tar.xz -C "$RUNNER_TEMP/zephyr-sdk"
           "$RUNNER_TEMP/zephyr-sdk/zephyr-sdk-0.17.0/setup.sh" -t arm-zephyr-eabi
 
-      - name: Apply pinned MicroPython compatibility patch
-        run: ./tools/apply_micropython_patches.sh
-
       - name: Write production signing key
         env:
           MCUBOOT_SIGNING_KEY: ${{ secrets.NRF54LM20B_MCUBOOT_SIGNING_KEY }}
@@ -164,8 +161,9 @@ jobs:
             *) exit 1 ;;
           esac
           printf 'CONFIG_MCUBOOT_SIGNATURE_KEY_FILE="%s/root-ed25519.pem"\n' "$RUNNER_TEMP" > "$RUNNER_TEMP/signing.conf"
-          west build "$GITHUB_WORKSPACE/lib/micropython/ports/zephyr" \
+          west build "$GITHUB_WORKSPACE/ports/zephyr" \
             --build-dir "$GITHUB_WORKSPACE/build_signed" --pristine --no-sysbuild --board "$target" -- \
+            -DSEEED_BUILD_PROFILE="$BOARD" \
             -DBOARD_ROOT="$GITHUB_WORKSPACE" \
             -DEXTRA_DTC_OVERLAY_FILE="$GITHUB_WORKSPACE/$config.overlay" \
             -DEXTRA_CONF_FILE="$GITHUB_WORKSPACE/$config.conf;$RUNNER_TEMP/signing.conf"
@@ -174,11 +172,15 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/root-ed25519.pem" "$RUNNER_TEMP/signing.conf"
 
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build_signed
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ needs.select.outputs.artifact }}
           path: |
             build_signed/zephyr/zephyr.elf
+            build_signed/zephyr/build-info.json
             build_signed/zephyr/zephyr.signed.bin
             build_signed/zephyr/zephyr.signed.hex
           if-no-files-found: error

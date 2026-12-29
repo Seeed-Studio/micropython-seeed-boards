@@ -70,22 +70,13 @@ jobs:
       - name: Build for Xiao nRF54L15
         run: |
           source ncs/zephyr/zephyr-env.sh
-          # Build at the repo-wide MicroPython pin (v1.27.0, the lib/micropython
-          # submodule checked out by actions/checkout), like the nRF54LM20A/B
-          # jobs.  The removed override (reset --hard origin/master + gh pr
-          # checkout 18030) depended on a closed, unmerged upstream PR whose
-          # source fork has been deleted, so it failed with
-          # "upload-pack: not our ref".  This board does not pass
-          # USER_C_MODULES, so the PR's one-file usermod plumbing was a no-op.
-          echo "micropython: $(git -C lib/micropython describe --tags --always)"
-
           export PROJECT_DIR=$(pwd)
-          sed -i '10s/#include <version.h>/#include <zephyr\/version.h>/' ncs/nrf/lib/boot_banner/banner.c
-          west build --build-dir ./build_nrf54l15 ./lib/micropython/ports/zephyr \
+          west build --build-dir ./build_nrf54l15 ./ports/zephyr \
             --pristine \
             --board xiao_nrf54l15/nrf54l15/cpuapp \
             --sysbuild \
             -- \
+            -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y \
             -DBOARD_ROOT=$PROJECT_DIR/ \
             -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay \
             -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml \
@@ -93,12 +84,15 @@ jobs:
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      # Upload Xiao nRF54L15 firmware artifacts
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build_nrf54l15/zephyr
+
       - name: Upload Xiao nRF54L15 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-nrf54l15-firmware
           path: |
             build_nrf54l15/zephyr/zephyr/zephyr.elf
+            build_nrf54l15/zephyr/zephyr/build-info.json
             build_nrf54l15/zephyr/zephyr/zephyr.hex
           if-no-files-found: error

@@ -71,33 +71,22 @@ jobs:
       - name: Build for Xiao MG24
         run: |
           source zephyrproject/zephyr/zephyr-env.sh
-          # Build at the repo-wide MicroPython pin (v1.27.0, the lib/micropython
-          # submodule checked out by actions/checkout) and apply the repo patch
-          # set.  The old override (reset --hard origin/master + gh pr checkout
-          # 18030) depended on a closed, unmerged upstream PR whose source fork
-          # was deleted ("upload-pack: not our ref").  This board genuinely uses
-          # USER_C_MODULES, and 0001 already carries the PR's one-file wiring
-          # (include py/usermod.cmake + MICROPY_SOURCE_USERMOD), so the
-          # -DUSER_C_MODULES below keeps working: py/usermod.cmake appends
-          # /micropython.cmake to directory entries.
-          # The old 'sed 4096 -> 4096 * 2' on main.c is superseded: v1.27.0
-          # moved flash storage to zephyr_storage.c, which reads
-          # erase_block_size from the devicetree (4096 is only the fallback).
-          ./tools/apply_micropython_patches.sh
-
-          export ZEPHYR_SDK_INSTALL_DIR="~/zephyr-sdk/zephyr-sdk-0.17.0"
+          export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk/zephyr-sdk-0.17.0"
           export PATH="$ZEPHYR_SDK_INSTALL_DIR:$PATH"
           export PROJECT_DIR=$(pwd)
-          west build lib/micropython/ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
+          west build ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      # Upload Xiao MG24 firmware artifacts
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build
+
       - name: Upload Xiao MG24 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-mg24-firmware
           path: |
             build/zephyr/zephyr.elf
+            build/zephyr/build-info.json
             build/zephyr/zephyr.hex
           if-no-files-found: error

@@ -70,26 +70,19 @@ jobs:
       - name: Build for Xiao nRF52840
         run: |
           source ncs/zephyr/zephyr-env.sh
-          # Build at the repo-wide MicroPython pin (v1.27.0, the lib/micropython
-          # submodule checked out by actions/checkout), like the nRF54LM20A/B
-          # jobs.  The removed override (reset --hard origin/master + gh pr
-          # checkout 18030) depended on a closed, unmerged upstream PR whose
-          # source fork has been deleted, so it failed with
-          # "upload-pack: not our ref".  This board does not pass
-          # USER_C_MODULES, so the PR's one-file usermod plumbing was a no-op.
-          echo "micropython: $(git -C lib/micropython describe --tags --always)"
-          
-          sed -i '10s/#include <version.h>/#include <zephyr\/version.h>/' ncs/nrf/lib/boot_banner/banner.c
-          west build --build-dir ./build_nrf52840 ./lib/micropython/ports/zephyr --pristine --board xiao_ble
+          west build --build-dir ./build_nrf52840 ./ports/zephyr --pristine --board xiao_ble -- -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      # Upload Xiao nRF52840 firmware artifacts
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build_nrf52840/zephyr
+
       - name: Upload Xiao nRF52840 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-nrf52840-firmware
           path: |
             build_nrf52840/zephyr/zephyr/zephyr.elf
+            build_nrf52840/zephyr/zephyr/build-info.json
             build_nrf52840/zephyr/zephyr/zephyr.uf2
           if-no-files-found: error

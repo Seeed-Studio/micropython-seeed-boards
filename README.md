@@ -53,8 +53,6 @@ Before building the MicroPython firmware, ensure you have the following:
     - Clone the MicroPython repository to your local machine:
       ```bash
       git clone --recurse-submodules https://github.com/Seeed-Studio/micropython-seeed-boards.git
-      cd micropython-seeed-boards/lib/micropython
-      gh pr checkout 18030
       ```
 2. **ESP32 Developement Environment**:
     - Install required tools: Python 3.10 or later, CMake 3.20.0 or later, esptool, and the ESP32 toolchain.
@@ -76,12 +74,10 @@ Before building the MicroPython firmware, ensure you have the following:
       ```bash
       source ~/esp-idf/export.sh 
       ```
-    - Clone the MicroPython repository to your local machine:
+    - Use a separate checkout for the ESP32 example so the shared submodule stays at the recorded commit.
       ```bash
-      git clone --recurse-submodules https://github.com/Seeed-Studio/micropython-seeed-boards.git && cd micropython-seeed-boards/lib 
-      rm -rf micropython
-      git clone https://github.com/micropython/micropython.git
-      cd micropython
+      git clone https://github.com/micropython/micropython.git micropython-esp32
+      cd micropython-esp32
       gh pr checkout 17912
       git submodule update --init --recursive
       git submodule update --init lib/berkeley-db-1.xx
@@ -94,54 +90,55 @@ Before building the MicroPython firmware, ensure you have the following:
       ```
     - Clone the MicroPython repository to your local machine:
       ```bash
-      cd lib && rm -r micropython || true
-      git clone https://github.com/micropython/micropython.git
-      cd micropython && git submodule update --init --recursive && gh pr checkout 16409
+      git clone --recurse-submodules https://github.com/Seeed-Studio/micropython-seeed-boards.git
       ```
 
 ## Building the Firmware
 
-To build the MicroPython firmware for the Zephyr boards or ESP32 boards, run the following commands from the root of your project directory (where the `lib/micropython/ports/zephyr` or `lib/micropython/ports/esp32` directory exists):
+Zephyr and Renesas RA use the Seeed ports in this repository. Keep the
+MicroPython submodule at the recorded commit. To initialize an existing clean
+checkout, run `git submodule update --init --recursive` from the project root.
+The build writes `build-info.json` beside the firmware with the board profile
+and both Git revisions. See [source ownership](docs/micropython-source-migration-plan.md).
 
 1. **Building for Zephyr Boards**:
-    - The Nordic `nRF54` boards in this repository are built with `sysbuild` and board-specific overlay/config files.
+    - Use sysbuild for nRF54L15 and disable it for nRF54LM20A/B to preserve the board flash layout.
     - Before building Nordic `nRF54` boards, make sure the Zephyr or NCS environment is active and `ZEPHYR_SDK_INSTALL_DIR` is set correctly for your machine.
     - For XIAO nRF54L15:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
+      west build ./ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
       ```
     - For XIAO nRF54LM20A:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./lib/micropython/ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
+      west build ./ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --no-sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
       ```
     - For XIAO nRF52840:
       ```bash
-      west build ./lib/micropython/ports/zephyr --pristine --board xiao_ble
+      west build ./ports/zephyr --pristine --board xiao_ble -- -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y
       ```
     - For XIAO MG24:
       ```bash
-      cd micropython-seeed-boards && export ZEPHYR_SDK_INSTALL_DIR="~/zephyr-sdk/zephyr-sdk-0.17.0"
+      cd micropython-seeed-boards && export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk/zephyr-sdk-0.17.0"
       export PATH="$ZEPHYR_SDK_INSTALL_DIR:$PATH"
       export PROJECT_DIR=$(pwd)
-      west build lib/micropython/ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
+      west build ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
       ```
     - If you encounter issues with undefined Kconfig symbols, first confirm that your NCS or Zephyr version matches the board family you are building.
-    - On Windows, if the build fails because of very long command lines during qstr generation, move the repository to a shorter path such as `C:\src\micropython-seeed-boards`.
-    - Build artifacts for `nRF54` boards are generated under `build/<board-name>/`, including `merged.hex`, `zephyr.hex`, and `zephyr.elf`.
+    - On Windows, set `MICROPY_MPYCROSS` to a compatible host executable when GNU Make is unavailable.
+    - Look in the application build directory under `zephyr/` for the firmware and build metadata.
 2. **Building for ESP32 Boards**:
     - Example For ESP32 Boards:
       ```bash
-      cd micropython-seeed-boards/lib/micropython/ports/esp32
+      cd micropython-esp32/ports/esp32
       rm -rf build-ESP32_GENERIC
       make BOARD=ESP32_GENERIC
       ```
 3. **Building for Renesas RA Boards**:
-    - Example For XIAO RA4M1 CORE and Other RA Boards:
+    - For XIAO RA4M1, run from the project root:
       ```bash
-      cd micropython-seeed-boards/lib/micropython/ports/renesas-ra
-      make BOARD_DIR=../../../../boards/seeed/xiao_ra4m1
+      make -C ports/renesas-ra -j4
       ```
 
 ## Flashing the Firmware
@@ -202,7 +199,7 @@ export PROJECT_DIR="$PWD"
 # Path to the private key whose public part was provisioned into the device KMU.
 # Keep this key outside the repository.
 export MCUBOOT_SIGNING_KEY="/absolute/path/to/root-ed25519.pem"
-west build "$PROJECT_DIR/lib/micropython/ports/zephyr" \
+west build "$PROJECT_DIR/ports/zephyr" \
   --pristine \
   --no-sysbuild \
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- \
@@ -232,7 +229,7 @@ $env:PROJECT_DIR = (Get-Location).Path
 # The corresponding public key is already provisioned in KMU; do not add this
 # private signing key to the repository.
 $env:MCUBOOT_SIGNING_KEY = "D:/path/to/root-ed25519.pem"
-west build "$env:PROJECT_DIR\lib\micropython\ports\zephyr" `
+west build "$env:PROJECT_DIR\ports\zephyr" `
   --pristine `
   --no-sysbuild `
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- `
@@ -245,8 +242,8 @@ west build "$env:PROJECT_DIR\lib\micropython\ports\zephyr" `
 The important build outputs are:
 
 ```text
-build/xiao_nrf54lm20b/zephyr/zephyr.elf
-build/xiao_nrf54lm20b/zephyr/zephyr.signed.bin
+build/zephyr/zephyr.elf
+build/zephyr/zephyr.signed.bin
 ```
 
 For SWD provisioning, flash the prebuilt bootloader package separately, then
@@ -257,7 +254,7 @@ program only the signed application at slot0.  For normal updates, upload
 JLinkExe -device nRF54LM20A_M33 -if SWD -speed 4000 -autoconnect 1
 J-Link> r
 J-Link> h
-J-Link> loadfile build/xiao_nrf54lm20b/zephyr/zephyr.signed.hex
+J-Link> loadfile build/zephyr/zephyr.signed.hex
 J-Link> r
 J-Link> g
 J-Link> q
@@ -396,29 +393,10 @@ with `sha256sum` before distributing a file.
 
 ### Zephyr version and driver backports
 
-The XIAO STM32C5 port is validated against **Zephyr 4.4.0**; `build.sh`
-refuses to build against any other revision. STM32C5 HAL2 support in the
-upstream UDC and XSPI flash drivers landed only after the 4.4.0 release
-(Zephyr PR #105957), so this repository carries four backport patches under
-`zephyr/patches/zephyr-4.4.0/`:
-
-- `0001-udc-stm32-hal2-support.patch` - USB DRD UDC HAL2 support
-- `0002-flash-stm32-xspi-hal2-support.patch` - XSPI flash HAL2 support (driver)
-- `0003-flash-stm32-xspi-hal2-support.patch` - XSPI flash HAL2 support (header)
-- `0004-adc-stm32-fix-pcsel-preselection.patch` - ADC PCSEL preselection fix
-
-`tools/xiao_stm32c5/build.sh` backs up each target file, applies its patch
-in place, builds, and restores the originals on exit (guarded by `flock` so
-concurrent builds are safe). The CI workflow pins Zephyr to `--mr v4.4.0` so
-the patches apply cleanly.
-
-> **Maintainer note:** when upgrading to a newer Zephyr revision, regenerate
-> or replace the `zephyr/patches/zephyr-4.4.0/` patches against the new tree
-> (patch context lines move between revisions), and update the version check
-> in `tools/xiao_stm32c5/build.sh` plus the `--mr v4.4.0` pin in
-> `.github/workflows/build_micropython_xiao_stm32c5.yml`. A patch that fails
-> to apply fails the build with a clear error rather than silently producing a
-> broken image.
+The STM32C5 build requires Zephyr 4.4.0. The application selects the USB,
+XSPI and ADC sources in `zephyr/4.4.0/drivers` for this board only. Both
+the Zephyr checkout and the MicroPython submodule stay unchanged. Recheck
+these drivers and the version guard when upgrading Zephyr.
 
 ### Flashing and REPL
 
@@ -508,7 +486,7 @@ The MicroPython Zephyr port supports:
 Refer to the [MicroPython Zephyr port documentation](https://github.com/micropython/micropython/tree/master/ports/zephyr) for more details.
 
 ## Troubleshooting
-- **Kconfig Errors**: If you see errors like `undefined symbol NET_SOCKETS_POSIX_NAMES`, edit `lib/micropython/ports/zephyr/prj.conf` and remove or comment out the problematic line.
+- **Kconfig errors** — check the SDK version and the board configuration in `config/`.
 - **Board Not Found**: Ensure the Xiao nRF54L15 board files are in `./boards/seeed/xiao_nrf54l15/`.
 - **Build Failures**: Check `build/CMakeFiles/CMakeError.log` for detailed error messages.
 - **Zephyr / NCS Version Mismatch**: Use a Zephyr or NCS release that already supports your target SoC. For `nRF54LM20A`, use Nordic nRF Connect SDK v3.3.0 or later.

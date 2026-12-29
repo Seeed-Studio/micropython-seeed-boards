@@ -60,9 +60,6 @@ jobs:
           # hosted runner; install only the compiler this job actually uses.
           "$RUNNER_TEMP/zephyr-sdk/zephyr-sdk-0.17.0/setup.sh" -t arm-zephyr-eabi
 
-      - name: Apply pinned MicroPython compatibility patches
-        run: ./tools/apply_micropython_patches.sh
-
       - name: Generate CI-only signing key
         run: |
           imgtool keygen -k "$RUNNER_TEMP/nrf54lm20a-v2-ci-ed25519.pem" -t ed25519
@@ -80,16 +77,20 @@ jobs:
         run: |
           source ncs/zephyr/zephyr-env.sh
           export PROJECT_DIR="$GITHUB_WORKSPACE"
-          west build "$PROJECT_DIR/lib/micropython/ports/zephyr" \
+          west build "$PROJECT_DIR/ports/zephyr" \
             --build-dir "$PROJECT_DIR/build_nrf54lm20a_v2" \
             --pristine \
             --no-sysbuild \
             --board xiao_nrf54lm20a@2.0.0/nrf54lm20a/cpuapp -- \
+            -DSEEED_BUILD_PROFILE=xiao_nrf54lm20a_v2 \
             -DBOARD_ROOT="$PROJECT_DIR" \
             -DEXTRA_DTC_OVERLAY_FILE="$PROJECT_DIR/config/xiao_nrf54lm20a_v2/xiao_nrf54lm20a_v2_nrf54lm20a_cpuapp.overlay" \
             -DEXTRA_CONF_FILE="$PROJECT_DIR/config/xiao_nrf54lm20a_v2/xiao_nrf54lm20a_v2_nrf54lm20a_cpuapp.conf;$RUNNER_TEMP/nrf54lm20a-v2-ci-signing.conf"
         env:
           ZEPHYR_SDK_INSTALL_DIR: ${{ runner.temp }}/zephyr-sdk/zephyr-sdk-0.17.0
+
+      - name: Verify firmware inputs and MicroPython checkout
+        run: python tools/micropython/verify_build.py build_nrf54lm20a_v2
 
       - name: Upload CI validation artifacts
         uses: actions/upload-artifact@v4
@@ -97,6 +98,7 @@ jobs:
           name: xiao-nrf54lm20a-v2-ci-validation-only
           path: |
             build_nrf54lm20a_v2/zephyr/zephyr.elf
+            build_nrf54lm20a_v2/zephyr/build-info.json
             build_nrf54lm20a_v2/zephyr/zephyr.bin
             build_nrf54lm20a_v2/zephyr/zephyr.signed.bin
           if-no-files-found: error
