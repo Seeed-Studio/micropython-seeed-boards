@@ -99,7 +99,7 @@ Zephyr and Renesas RA use the Seeed ports in this repository. Keep the
 MicroPython submodule at the recorded commit. To initialize an existing clean
 checkout, run `git submodule update --init --recursive` from the project root.
 The build writes `build-info.json` beside the firmware with the board profile
-and both Git revisions. See [source ownership](docs/micropython-source-migration-plan.md).
+and both Git revisions.
 
 1. **Building for Zephyr Boards**:
     - Use sysbuild for nRF54L15 and disable it for nRF54LM20A/B to preserve the board flash layout.
