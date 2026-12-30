@@ -81,15 +81,24 @@ jobs:
           west update
           west list
 
-      - name: Build UF2
+      - name: Build STM32C5 firmware
         env:
           ZEPHYR_BASE: ${{ github.workspace }}/zephyrproject/zephyr
           ZEPHYR_TOOLCHAIN_VARIANT: gnuarmemb
           GNUARMEMB_TOOLCHAIN_PATH: /usr
-        run: tools/xiao_stm32c5/build.sh
+        run: |
+          west build ports/zephyr --board xiao_stm32c5 --pristine --build-dir build/xiao_stm32c5 -- \
+            -DBOARD_ROOT="$PWD" \
+            -DEXTRA_CONF_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.conf" \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.overlay" \
+            -DUSER_C_MODULES="$PWD/src/cmodules/modadc;$PWD/src/cmodules/modrtc;$PWD/src/cmodules/modcan"
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py build/xiao_stm32c5
+      - name: Convert firmware to UF2
+        run: |
+          python release/tools/uf2conv.py \
+            --input build/xiao_stm32c5/zephyr/zephyr.bin \
+            --output build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2 \
+            --base 0x08008000 --family-id 0x00C5C5C5
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -97,7 +106,6 @@ jobs:
           name: xiao-stm32c5-firmware
           path: |
             build/xiao_stm32c5/zephyr/zephyr.elf
-            build/xiao_stm32c5/zephyr/build-info.json
             build/xiao_stm32c5/zephyr/zephyr.bin
             build/xiao_stm32c5/zephyr/zephyr.hex
             build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2

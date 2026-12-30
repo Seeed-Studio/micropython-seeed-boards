@@ -53,14 +53,10 @@ jobs:
         run: |
           make -C ports/renesas-ra -j2
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py ports/renesas-ra/build-xiao_ra4m1
-
       - name: Upload Xiao RA4M1 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-ra4m1-firmware
           path: |
             ports/renesas-ra/build-xiao_ra4m1/firmware.hex
-            ports/renesas-ra/build-xiao_ra4m1/build-info.json
           if-no-files-found: error

@@ -98,8 +98,6 @@ Before building the MicroPython firmware, ensure you have the following:
 Zephyr and Renesas RA use the Seeed ports in this repository. Keep the
 MicroPython submodule at the recorded commit. To initialize an existing clean
 checkout, run `git submodule update --init --recursive` from the project root.
-The build writes `build-info.json` beside the firmware with the board profile
-and both Git revisions.
 
 1. **Building for Zephyr Boards**:
     - Use sysbuild for nRF54L15 and disable it for nRF54LM20A/B to preserve the board flash layout.
@@ -357,28 +355,34 @@ west init -m https://github.com/Seeed-Studio/seeed-zephyr.git --mr platformio/3.
 cd zephyrproject
 west update
 cd ..
-export ZEPHYR_BASE="$PWD/zephyrproject/zephyr"
 ```
 
-If using GNU Arm Embedded GCC, set its user/system prefix explicitly when it
-is not in `PATH`:
+For GNU Arm Embedded GCC, set the toolchain prefix to the directory
+containing `bin/arm-none-eabi-gcc` (for example, `/usr`).
 
 ```bash
 export ZEPHYR_TOOLCHAIN_VARIANT=gnuarmemb
-export GNUARMEMB_TOOLCHAIN_PATH="/path/to/arm-toolchain-prefix"
+export GNUARMEMB_TOOLCHAIN_PATH=/usr
 ```
 
-Build from the repository root:
+From the repository root, build the firmware and convert the binary to UF2.
 
 ```bash
 source .venv/micropython-c5/bin/activate
-ZEPHYR_BASE="$PWD/zephyrproject/zephyr" \
-  PYTHON="$PWD/.venv/micropython-c5/bin/python" \
-  WEST="$PWD/.venv/micropython-c5/bin/west" \
-  tools/xiao_stm32c5/build.sh
+export ZEPHYR_BASE="$PWD/zephyrproject/zephyr"
+west build ports/zephyr --board xiao_stm32c5 --pristine --build-dir build/xiao_stm32c5 -- \
+  -DBOARD_ROOT="$PWD" \
+  -DEXTRA_CONF_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.conf" \
+  -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.overlay" \
+  -DUSER_C_MODULES="$PWD/src/cmodules/modadc;$PWD/src/cmodules/modrtc;$PWD/src/cmodules/modcan"
+
+python release/tools/uf2conv.py \
+  --input build/xiao_stm32c5/zephyr/zephyr.bin \
+  --output build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2 \
+  --base 0x08008000 --family-id 0x00C5C5C5
 ```
 
-The script generates the following firmware files.
+The build and conversion produce the following files.
 
 ```text
 build/xiao_stm32c5/zephyr/zephyr.elf

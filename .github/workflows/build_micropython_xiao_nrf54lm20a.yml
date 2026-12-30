@@ -86,15 +86,11 @@ jobs:
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py build_nrf54lm20a
-
       - name: Upload Xiao nRF54LM20A artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-nrf54lm20a-firmware
           path: |
             build_nrf54lm20a/zephyr/zephyr.elf
-            build_nrf54lm20a/zephyr/build-info.json
             build_nrf54lm20a/zephyr/zephyr.hex
           if-no-files-found: error

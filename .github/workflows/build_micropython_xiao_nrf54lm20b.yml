@@ -82,16 +82,12 @@ jobs:
         env:
           ZEPHYR_SDK_INSTALL_DIR: ${{ runner.temp }}/zephyr-sdk/zephyr-sdk-0.17.0
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py build_nrf54lm20b
-
       - name: Upload CI validation artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-nrf54lm20b-ci-validation-only
           path: |
             build_nrf54lm20b/zephyr/zephyr.elf
-            build_nrf54lm20b/zephyr/build-info.json
             build_nrf54lm20b/zephyr/zephyr.bin
             build_nrf54lm20b/zephyr/zephyr.signed.bin
           if-no-files-found: error

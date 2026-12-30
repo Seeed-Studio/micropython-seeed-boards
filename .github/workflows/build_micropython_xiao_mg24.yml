@@ -78,15 +78,11 @@ jobs:
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py build
-
       - name: Upload Xiao MG24 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-mg24-firmware
           path: |
             build/zephyr/zephyr.elf
-            build/zephyr/build-info.json
             build/zephyr/zephyr.hex
           if-no-files-found: error

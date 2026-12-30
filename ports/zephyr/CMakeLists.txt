@@ -181,14 +181,6 @@ zephyr_library_link_libraries(kernel)
 
 include(${SEEED_ROOT}/cmake/micropython/qstr.cmake)
 
-set(SEEED_BUILD_PROFILE "${BOARD}" CACHE STRING "Firmware build profile")
-add_custom_target(seeed_build_info ALL
-    COMMAND ${Python3_EXECUTABLE} ${SEEED_ROOT}/tools/micropython/build_info.py
-        ${CMAKE_BINARY_DIR}/zephyr/build-info.json "${SEEED_BUILD_PROFILE}"
-    BYPRODUCTS ${CMAKE_BINARY_DIR}/zephyr/build-info.json
-    VERBATIM
-)
-
 add_dependencies(BUILD_VERSION_HEADER zephyr_generated_headers)
 add_dependencies(${MICROPY_TARGET} zephyr_generated_headers)
 

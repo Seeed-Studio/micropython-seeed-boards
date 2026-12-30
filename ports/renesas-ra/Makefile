@@ -427,7 +427,7 @@ $(PY_BUILD)/formatfloat.o: COPT += -Os
 $(PY_BUILD)/parsenum.o: COPT += -Os
 $(PY_BUILD)/mpprint.o: COPT += -Os
 
-all: $(BUILD)/firmware.hex $(BUILD)/firmware.bin $(BUILD)/build-info.json
+all: $(BUILD)/firmware.hex $(BUILD)/firmware.bin
 
 # Keep the host compiler and all generated files outside lib/micropython.
 ifeq ($(origin MICROPY_MPYCROSS),file)
@@ -437,9 +437,6 @@ $(MICROPY_MPYCROSS):
 	$(MAKE) -C $(TOP)/mpy-cross BUILD=$(patsubst %/,%,$(dir $@)) USER_C_MODULES=
 $(BUILD)/frozen_content.c: | $(MICROPY_MPYCROSS)
 endif
-
-$(BUILD)/build-info.json: FORCE | $(HEADER_BUILD)
-	$(Q)$(PYTHON) $(ROOT)/tools/micropython/build_info.py $@ $(BOARD)
 
 define GENERATE_ELF
 	$(ECHO) "LINK $(1)"

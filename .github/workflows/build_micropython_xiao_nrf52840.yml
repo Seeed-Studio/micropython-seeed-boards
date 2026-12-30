@@ -74,15 +74,11 @@ jobs:
         env:
           ZEPHYR_SDK_INSTALL_DIR: ~/zephyr-sdk/zephyr-sdk-0.17.0
 
-      - name: Verify firmware inputs and MicroPython checkout
-        run: python tools/micropython/verify_build.py build_nrf52840/zephyr
-
       - name: Upload Xiao nRF52840 artifacts
         uses: actions/upload-artifact@v4
         with:
           name: xiao-nrf52840-firmware
           path: |
             build_nrf52840/zephyr/zephyr/zephyr.elf
-            build_nrf52840/zephyr/zephyr/build-info.json
             build_nrf52840/zephyr/zephyr/zephyr.uf2
           if-no-files-found: error
