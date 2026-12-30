@@ -42,10 +42,6 @@ def verify_zephyr(build, profile, scan):
         modules = ["ADC", "RTC"]
     elif profile == "xiao_stm32c5":
         modules = ["ADC", "CAN", "RTC"]
-        for name in ("udc_stm32.c", "flash_stm32_xspi.c", "adc_stm32.c"):
-            matches = [src for src in sources if src.name == name]
-            require(len(matches) == 1 and ROOT / "zephyr/4.4.0" in matches[0].parents,
-                    f"Incorrect STM32C5 driver selection: {name}")
 
     qstr = (build / "genhdr/qstrdefs.generated.h").read_text()
     registrations = (build / "genhdr/moduledefs.h").read_text()

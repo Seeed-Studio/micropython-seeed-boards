@@ -337,11 +337,12 @@ CDC REPL and 1200-bps automatic bootloader entry are not required for v1.
 
 ### Supported build environment
 
-The reproducible build uses Python 3.12, west 1.5 or newer, CMake 3.20 or
-newer, Ninja, device-tree compiler, and an ARM Cortex-M33 compiler. Zephyr
-4.4.0 is the validated framework revision. Either a user-installed Zephyr SDK
-or GNU Arm Embedded GCC may be used. No `sudo` is needed when these tools are
-already available or installed under the user's home directory.
+Use the [Seeed Zephyr `platformio/3.40400.260428` branch](https://github.com/Seeed-Studio/seeed-zephyr/tree/platformio/3.40400.260428)
+for XIAO STM32C5. It includes the USB, XSPI and ADC drivers for this board.
+
+The build uses Python 3.12, west 1.5 or newer, CMake 3.20 or newer, Ninja,
+the device tree compiler and an ARM Cortex-M33 toolchain (Zephyr SDK or
+GNU Arm Embedded GCC).
 
 From a clean checkout, initialize the MicroPython submodule and a user-owned
 Zephyr workspace:
@@ -352,7 +353,7 @@ cd micropython-seeed-boards
 python3 -m venv .venv/micropython-c5
 source .venv/micropython-c5/bin/activate
 python -m pip install --upgrade pip west jsonschema pyelftools requests PyYAML
-west init -m https://github.com/zephyrproject-rtos/zephyr --mr v4.4.0 zephyrproject
+west init -m https://github.com/Seeed-Studio/seeed-zephyr.git --mr platformio/3.40400.260428 zephyrproject
 cd zephyrproject
 west update
 cd ..
@@ -377,8 +378,7 @@ ZEPHYR_BASE="$PWD/zephyrproject/zephyr" \
   tools/xiao_stm32c5/build.sh
 ```
 
-The script stages the board root, temporarily applies the STM32C5 HAL2 USB
-and XSPI backports, restores the Zephyr workspace on exit, and generates:
+The script generates the following firmware files.
 
 ```text
 build/xiao_stm32c5/zephyr/zephyr.elf
@@ -390,13 +390,6 @@ build/xiao_stm32c5/zephyr/micropython-xiao-stm32c5.uf2
 The UF2 application address is `0x08008000`, the family ID is
 `0x00C5C5C5`, and the TinyUF2 volume label is `XIAOC5BOOT`. Verify checksums
 with `sha256sum` before distributing a file.
-
-### Zephyr version and driver backports
-
-The STM32C5 build requires Zephyr 4.4.0. The application selects the USB,
-XSPI and ADC sources in `zephyr/4.4.0/drivers` for this board only. Both
-the Zephyr checkout and the MicroPython submodule stay unchanged. Recheck
-these drivers and the version guard when upgrading Zephyr.
 
 ### Flashing and REPL
 

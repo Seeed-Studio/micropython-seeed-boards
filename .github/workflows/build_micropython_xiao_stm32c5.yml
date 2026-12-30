@@ -74,9 +74,9 @@ jobs:
           test "$(dtc --version)" = "Version: DTC 1.7.0"
           test "$(arm-none-eabi-gcc --version | head -1 | grep -o '13\.2\.1')" = "13.2.1"
 
-      - name: Set up Zephyr 4.4.0
+      - name: Set up Seeed Zephyr
         run: |
-          west init -m https://github.com/zephyrproject-rtos/zephyr --mr v4.4.0 zephyrproject
+          west init -m https://github.com/Seeed-Studio/seeed-zephyr.git --mr platformio/3.40400.260428 zephyrproject
           cd zephyrproject
           west update
           west list

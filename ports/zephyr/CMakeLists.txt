@@ -43,10 +43,6 @@ string(TOUPPER          ZEPHYR_${BOARD} MICROPY_BOARD)
 include(${MICROPY_DIR}/py/py.cmake)
 include(${MICROPY_DIR}/extmod/extmod.cmake)
 
-if(CONFIG_BOARD_XIAO_STM32C5)
-    include(${SEEED_ROOT}/zephyr/4.4.0/stm32c5.cmake)
-endif()
-
 if (CONFIG_MICROPY_FROZEN_MODULES)
     # Upstream board manifests are relative to the upstream configuration.
     # Seeed manifests and explicit absolute paths use this application as base.

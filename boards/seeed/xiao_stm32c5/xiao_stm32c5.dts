@@ -140,8 +140,6 @@
 	 * Kernel clock CK48 sourced from HSIDIV3 (HSI144/3 = 48 MHz) via
 	 * CK48_SEL(2).  DM=PA11, DP=PA12 (fixed analog function, see pinctrl
 	 * DTSI).
-	 *
-	 * See zephyr/4.4.0/drivers/usb/udc for the STM32C5 HAL2 driver.
 	 */
 	usb: usb@40016000 {
 		compatible = "st,stm32-usb";

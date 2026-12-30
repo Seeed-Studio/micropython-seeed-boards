@@ -23,16 +23,6 @@ if ! command -v "$WEST" >/dev/null 2>&1; then
     exit 2
 fi
 
-zephyr_version=$(sed -n \
-    -e 's/^VERSION_MAJOR[[:space:]]*=[[:space:]]*//p' \
-    -e 's/^VERSION_MINOR[[:space:]]*=[[:space:]]*//p' \
-    -e 's/^PATCHLEVEL[[:space:]]*=[[:space:]]*//p' \
-    "$ZEPHYR_BASE/VERSION" | paste -sd. -)
-if [[ "$zephyr_version" != "4.4.0" ]]; then
-    echo "error: this board requires Zephyr 4.4.0, found ${zephyr_version:-unknown} at $ZEPHYR_BASE" >&2
-    exit 2
-fi
-
 export ZEPHYR_BASE
 
 if [[ -z "${ZEPHYR_TOOLCHAIN_VARIANT:-}" ]] && command -v arm-none-eabi-gcc >/dev/null 2>&1; then
