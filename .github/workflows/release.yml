@@ -154,10 +154,10 @@ jobs:
           case "$BOARD" in
             xiao_nrf54lm20a_v2)
               target=xiao_nrf54lm20a@2.0.0/nrf54lm20a/cpuapp
-              config=config/$BOARD/xiao_nrf54lm20a_v2_nrf54lm20a_cpuapp ;;
+              config=boards/config/$BOARD/xiao_nrf54lm20a_v2_nrf54lm20a_cpuapp ;;
             xiao_nrf54lm20b)
               target=xiao_nrf54lm20b/nrf54lm20b/cpuapp
-              config=config/$BOARD/xiao_nrf54lm20b_nrf54lm20b_cpuapp ;;
+              config=boards/config/$BOARD/xiao_nrf54lm20b_nrf54lm20b_cpuapp ;;
             *) exit 1 ;;
           esac
           printf 'CONFIG_MCUBOOT_SIGNATURE_KEY_FILE="%s/root-ed25519.pem"\n' "$RUNNER_TEMP" > "$RUNNER_TEMP/signing.conf"

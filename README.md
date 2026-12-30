@@ -105,12 +105,12 @@ checkout, run `git submodule update --init --recursive` from the project root.
     - For XIAO nRF54L15:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
+      west build ./ports/zephyr --pristine --board xiao_nrf54l15/nrf54l15/cpuapp --sysbuild -- -DCONFIG_LEGACY_GENERATED_INCLUDE_PATH=y -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.overlay -DPM_STATIC_YML_FILE=$PROJECT_DIR/boards/config/xiao_nrf54l15/pm_static_xiao_nrf54l15_nrf54l15_cpuapp.yml -DEXTRA_CONF_FILE=$PROJECT_DIR/boards/config/xiao_nrf54l15/xiao_nrf54l15_nrf54l15_cpuapp.conf
       ```
     - For XIAO nRF54LM20A:
       ```bash
       cd micropython-seeed-boards && export PROJECT_DIR=$(pwd)
-      west build ./ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --no-sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DEXTRA_CONF_FILE=$PROJECT_DIR/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
+      west build ./ports/zephyr --pristine --board xiao_nrf54lm20a/nrf54lm20a/cpuapp --no-sysbuild -- -DBOARD_ROOT=$PROJECT_DIR/ -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.overlay -DEXTRA_CONF_FILE=$PROJECT_DIR/boards/config/xiao_nrf54lm20a/xiao_nrf54lm20a_nrf54lm20a_cpuapp.conf
       ```
     - For XIAO nRF52840:
       ```bash
@@ -121,7 +121,7 @@ checkout, run `git submodule update --init --recursive` from the project root.
       cd micropython-seeed-boards && export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk/zephyr-sdk-0.17.0"
       export PATH="$ZEPHYR_SDK_INSTALL_DIR:$PATH"
       export PROJECT_DIR=$(pwd)
-      west build ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
+      west build ports/zephyr -b xiao_mg24 --pristine -- -DCONF_FILE=$PROJECT_DIR/boards/config/xiao_mg24/xiao_mg24.conf -DEXTRA_DTC_OVERLAY_FILE=$PROJECT_DIR/boards/config/xiao_mg24/xiao_mg24.overlay -DUSER_C_MODULES="$PROJECT_DIR/src/cmodules/modadc;$PROJECT_DIR/src/cmodules/modrtc;"
       ```
     - If you encounter issues with undefined Kconfig symbols, first confirm that your NCS or Zephyr version matches the board family you are building.
     - On Windows, set `MICROPY_MPYCROSS` to a compatible host executable when GNU Make is unavailable.
@@ -202,8 +202,8 @@ west build "$PROJECT_DIR/ports/zephyr" \
   --no-sysbuild \
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- \
   -DBOARD_ROOT="$PROJECT_DIR" \
-  -DEXTRA_DTC_OVERLAY_FILE="$PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" \
-  -DEXTRA_CONF_FILE="$PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" \
+  -DEXTRA_DTC_OVERLAY_FILE="$PROJECT_DIR/boards/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" \
+  -DEXTRA_CONF_FILE="$PROJECT_DIR/boards/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" \
   -DCONFIG_MCUBOOT_SIGNATURE_KEY_FILE:STRING=\"${MCUBOOT_SIGNING_KEY}\"
 ```
 
@@ -232,8 +232,8 @@ west build "$env:PROJECT_DIR\ports\zephyr" `
   --no-sysbuild `
   --board xiao_nrf54lm20b/nrf54lm20b/cpuapp -- `
   "-DBOARD_ROOT=$env:PROJECT_DIR" `
-  "-DEXTRA_DTC_OVERLAY_FILE=$env:PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" `
-  "-DEXTRA_CONF_FILE=$env:PROJECT_DIR/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" `
+  "-DEXTRA_DTC_OVERLAY_FILE=$env:PROJECT_DIR/boards/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.overlay" `
+  "-DEXTRA_CONF_FILE=$env:PROJECT_DIR/boards/config/xiao_nrf54lm20b/xiao_nrf54lm20b_nrf54lm20b_cpuapp.conf" `
   ('-DCONFIG_MCUBOOT_SIGNATURE_KEY_FILE:STRING="{0}"' -f $env:MCUBOOT_SIGNING_KEY)
 ```
 
@@ -372,8 +372,8 @@ source .venv/micropython-c5/bin/activate
 export ZEPHYR_BASE="$PWD/zephyrproject/zephyr"
 west build ports/zephyr --board xiao_stm32c5 --pristine --build-dir build/xiao_stm32c5 -- \
   -DBOARD_ROOT="$PWD" \
-  -DEXTRA_CONF_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.conf" \
-  -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.overlay" \
+  -DEXTRA_CONF_FILE="$PWD/boards/config/xiao_stm32c5/xiao_stm32c5.conf" \
+  -DEXTRA_DTC_OVERLAY_FILE="$PWD/boards/config/xiao_stm32c5/xiao_stm32c5.overlay" \
   -DUSER_C_MODULES="$PWD/src/cmodules/modadc;$PWD/src/cmodules/modrtc;$PWD/src/cmodules/modcan"
 
 python release/tools/uf2conv.py \
@@ -483,7 +483,7 @@ The MicroPython Zephyr port supports:
 Refer to the [MicroPython Zephyr port documentation](https://github.com/micropython/micropython/tree/master/ports/zephyr) for more details.
 
 ## Troubleshooting
-- **Kconfig errors** — check the SDK version and the board configuration in `config/`.
+- **Kconfig errors** — check the SDK version and the board configuration in `boards/config/`.
 - **Board Not Found**: Ensure the Xiao nRF54L15 board files are in `./boards/seeed/xiao_nrf54l15/`.
 - **Build Failures**: Check `build/CMakeFiles/CMakeError.log` for detailed error messages.
 - **Zephyr / NCS Version Mismatch**: Use a Zephyr or NCS release that already supports your target SoC. For `nRF54LM20A`, use Nordic nRF Connect SDK v3.3.0 or later.

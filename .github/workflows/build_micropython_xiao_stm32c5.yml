@@ -89,8 +89,8 @@ jobs:
         run: |
           west build ports/zephyr --board xiao_stm32c5 --pristine --build-dir build/xiao_stm32c5 -- \
             -DBOARD_ROOT="$PWD" \
-            -DEXTRA_CONF_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.conf" \
-            -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/xiao_stm32c5/xiao_stm32c5.overlay" \
+            -DEXTRA_CONF_FILE="$PWD/boards/config/xiao_stm32c5/xiao_stm32c5.conf" \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/boards/config/xiao_stm32c5/xiao_stm32c5.overlay" \
             -DUSER_C_MODULES="$PWD/src/cmodules/modadc;$PWD/src/cmodules/modrtc;$PWD/src/cmodules/modcan"
 
       - name: Convert firmware to UF2
