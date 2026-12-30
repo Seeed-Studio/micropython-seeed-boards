@@ -179,7 +179,7 @@ zephyr_library_compile_definitions(
 zephyr_library_sources(${MICROPY_SOURCE_QSTR})
 zephyr_library_link_libraries(kernel)
 
-include(${SEEED_ROOT}/cmake/micropython/qstr.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/qstr.cmake)
 
 add_dependencies(BUILD_VERSION_HEADER zephyr_generated_headers)
 add_dependencies(${MICROPY_TARGET} zephyr_generated_headers)

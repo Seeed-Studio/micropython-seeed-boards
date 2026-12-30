@@ -1,6 +1,6 @@
 # Based on MicroPython v1.27.0 py/mkrules.cmake (MIT).
 # Use the upstream generators, with host-independent preprocessing and stamps.
-set(QSTR_PP "${CMAKE_CURRENT_LIST_DIR}/makeqstrpp.py")
+set(QSTR_PP "${SEEED_ROOT}/ports/common/makeqstrpp.py")
 
 set(MICROPY_GENHDR_DIR "${CMAKE_BINARY_DIR}/genhdr")
 set(MICROPY_MPVERSION "${MICROPY_GENHDR_DIR}/mpversion.h")
